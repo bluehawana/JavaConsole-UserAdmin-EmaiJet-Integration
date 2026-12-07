@@ -1,44 +1,34 @@
-# Projekt - Avancerad Integration med Temporära Lösenord
+# Console user login with temporary passwords via Mailjet
 
-## Förutsättningar
+A Java console application that logs users in with a temporary password sent by email. The password is generated on request, emailed through the Mailjet API, and expires after a short time or when the user logs out; it is never stored in a database. Built as a course assignment (Java course, Campus Mölndal, 2024); the assignment brief is in [requirements.md](requirements.md).
 
-Att ni installerat relevanta programvaror och verktyg som används i kursen.
+## Features
 
-## Kravspecifikation
+- Console menu: log in, register, list users, exit
+- Random temporary password generation
+- Email delivery through the Mailjet Send API v3.1
+- Timer that invalidates the code after it expires
 
-För att projektet ska bli godkänt ska följande krav i filen [requirements.md](requirements.md)
-vara uppfyllda.
+## Tech stack
 
-## Rättning
+Java 21, Maven, Mailjet Java client, java-dotenv, JUnit 5, Mockito.
 
-- Rättning kommer ske automatiskt i pipelinen.
-- Ni ska lämna in en inlämningsrapport i en markdown fil som
-  heter [`personal_reflections.md`](documentation/personal_reflections.md) i mappen `documentation`.
+## Running locally
 
-## Sista inlämningstid
+Create a `.env` file in the project root with these variables (see [free_email_account.md](free_email_account.md) for getting Mailjet keys):
 
-Lämna in uppgiften senast den `2024-04-15` kl. `23:59:59`.
+- `MJ_APIKEY_PUBLIC`
+- `MJ_APIKEY_PRIVATE`
+- `FROM_EMAIL`
+- `FROM_NAME`
+- `USER_EMAIL`
 
-Muntlig presentation sker den `2024-04-16` med start kl. `9:07:23`.
+Then build and run `se.dsve.Main` from your IDE or with Maven.
 
-* Ni kan göra färdigt er uppgift efter deadline men ni hamnar sist i prioritering med att rättas.
-* Om ni inte lämnar in något alls får ni IG på er inlämning.
-* Om ni inte lämnar in i tid är högsta möjliga betyg G.
-* Inlämningar ska ske via SchoolHub´s plattform på [gitlab.dsve.se](https://gitlab.dsve.se/)
+## Status
 
-## Frågor
+Course exercise, not maintained.
 
-1. Fråga Gummiankan
-2. Fråga basgruppen
-3. Fråga klassen
-4. Fråga ChatGPT eller Gemini 
-5. Fråga Gummiankan 
-6. Fråga läraren
+## Licence
 
-Återkom till utbildaren via Google Meet/Teams/Discord eller maila mig på `marcus.medina-ramirez@molndal.se`.
-
-_OBS! Är det frågor som fler än du själv har nytta av att få svar på, använd er av Discord kanalen för frågor och svar._
-
-## Licens
-
-Licensen finns i filen [LICENSE.md](LICENSE).
+See [LICENSE](LICENSE).
